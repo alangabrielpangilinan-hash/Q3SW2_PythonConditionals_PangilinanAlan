@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Intramurals Team Checker</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(90deg,red,lightblue,lightgreen,lightyellow);
+}
+
+.container{
+    background:white;
+    padding:30px;
+    width:420px;
+    margin:auto;
+    margin-top:60px;
+    border-radius:15px;
+    box-shadow:0 0 15px black;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+select,button{
+    padding:10px;
+    margin:10px;
+    width:80%;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    background: linear-gradient(90deg, red,lightblue,lightgreen,lightyellow);
+    color:white;
+    font-weight:bold;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+img{
+    margin-top:20px;
+    width:220px;
+}
+
+</style>
+
+<script>
+
+function checkTeam(){
+
+let registration = document.getElementById("registration").value
+let clearance = document.getElementById("clearance").value
+let grade = document.getElementById("grade").value
+let section = document.getElementById("section").value
+
+let result = document.getElementById("result")
+let teamImage = document.getElementById("teamImage")
+
+if(registration != "Yes"){
+    result.innerHTML = "Please register first."
+    teamImage.src = ""
+    return
+}
+
+if(clearance != "Yes"){
+    result.innerHTML = "Please secure a clinic clearance."
+    teamImage.src = ""
+    return
+}
+
+let team = ""
+let img = ""
+
+if(grade == "7"){
+    if(section == "Emerald"){
+        team = "Congratulations! You are part of the Green Hornets"
+        img = "greenhornets.webp"
+    }
+    else if(section == "Ruby"){
+        team = "Congratulations! You are part of the Yellow Tigers"
+        img = "yellowtigers.webp"
+    }
+}
+
+else if(grade == "8" || grade == "9"){
+    if(section == "Emerald"){
+        team = "Congratulations! You are part of the Red Bulldogs"
+        img = "redbulldogs.webp"
+    }
+    else if(section == "Ruby"){
+        team = "Congratulations! You are part of the Blue Bears"
+        img = "bluebears.webp"
+    }
+}
+
+else if(grade == "10"){
+    if(section == "Emerald"){
+        team = "Congratulations! You are part of the Green Hornets"
+        img = "greenhornets.webp"
+    }
+    else if(section == "Ruby"){
+        team = "Congratulations! You are part of the Yellow Tigers"
+        img = "yellowtigers.webp"
+    }
+}
+
+if(team == ""){
+    result.innerHTML = "Please input a valid section."
+    teamImage.src = ""
+}
+else{
+    result.innerHTML = team
+    teamImage.src = img
+}
+
+}
+
+</script>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Seatwork 2 Third Quarter</h2>
+
+<p>Are you done with the online registration?</p>
+
+<select id="registration">
+<option>No</option>
+<option>Yes</option>
+</select>
+
+<p>Do you have the medical clearance from the clinic?</p>
+
+<select id="clearance">
+<option>No</option>
+<option>Yes</option>
+</select>
+
+<p>What's your Grade & Section?</p>
+
+<select id="grade">
+<option value="">Select Grade</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+</select>
+
+<select id="section">
+<option value="">Select Section</option>
+<option>Emerald</option>
+<option>Ruby</option>
+</select>
+
+<br>
+
+<button onclick="checkTeam()">Sign Up</button>
+
+<h3 id="result"></h3>
+
+<img id="teamImage">
+
+</div>
+
+</body>
+</html>
